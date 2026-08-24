@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
@@ -31,8 +33,17 @@ jobs:
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Socratic-Debug-Mentor-3.0.0-mac-test
+          name: Socratic-Debug-Mentor-3.1.0-mac-test
           path: |
             release/*.dmg
             release/*.zip
           if-no-files-found: error
+
+      - name: Create GitHub Release with macOS installers
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.dmg
+            release/*.zip
+          generate_release_notes: true
