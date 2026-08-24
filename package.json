@@ -11,7 +11,7 @@
     "dist": "electron-builder --win portable --config.electronDist=node_modules/electron/dist",
     "pack": "electron-builder --win dir --config.electronDist=node_modules/electron/dist",
     "installer": "electron-builder --win nsis --config.electronDist=node_modules/electron/dist",
-    "dist:mac": "electron-builder --mac dmg zip --publish never",
+    "dist:mac": "electron-builder --mac dmg zip --x64 --arm64 --publish never",
     "pack:mac": "electron-builder --mac dir"
   },
   "build": {
