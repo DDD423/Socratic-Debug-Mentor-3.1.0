@@ -1,0 +1,101 @@
+{
+  "name": "socrates-debug-lab",
+  "version": "3.1.0",
+  "description": "Socratic debugging research app for beginner programming education.",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "serve": "node server.js",
+    "dist": "electron-builder --win portable --config.electronDist=node_modules/electron/dist",
+    "pack": "electron-builder --win dir --config.electronDist=node_modules/electron/dist",
+    "installer": "electron-builder --win nsis --config.electronDist=node_modules/electron/dist",
+    "dist:mac": "electron-builder --mac dmg zip --publish never",
+    "pack:mac": "electron-builder --mac dir"
+  },
+  "build": {
+    "appId": "cn.socrates.debugmentor",
+    "productName": "Socratic Debug Mentor",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "docs/**/*",
+      "廖雪峰.Python3.教程.pdf",
+      "assets/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "docs/python_tutorial_chapters.json",
+        "to": "docs/python_tutorial_chapters.json"
+      },
+      {
+        "from": "廖雪峰.Python3.教程.pdf",
+        "to": "廖雪峰.Python3.教程.pdf"
+      }
+    ],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "identity": null,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "Socratic-Debug-Mentor-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "artifactName": "Socratic-Debug-Mentor-${version}-mac-${arch}.dmg"
+    },
+    "portable": {
+      "artifactName": "Socratic-Debug-Mentor-${version}.exe"
+    },
+    "nsis": {
+      "artifactName": "Socratic-Debug-Mentor-Setup-${version}.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Socratic Debug Mentor",
+      "uninstallDisplayName": "Socratic Debug Mentor"
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.0.0",
+    "electron-builder": "^26.8.1"
+  },
+  "dependencies": {
+    "undici": "^8.2.0"
+  }
+}

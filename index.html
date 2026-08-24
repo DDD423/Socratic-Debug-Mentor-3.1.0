@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Socrates 3.1 — Debug Mentor</title>
+    <meta name="description" content="苏格拉底式代码探究系统 — 不给答案的 AI 编程伙伴" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+
+    <!-- ═══════════ SPLASH SCREEN ═══════════ -->
+    <div class="splash-screen" id="splashScreen">
+      <canvas class="splash-canvas" id="splashCanvas"></canvas>
+      <div class="splash-content">
+
+        <div class="splash-logo">
+          <img src="./assets/standard.png" alt="" width="64" height="64" />
+        </div>
+
+        <div class="splash-wordmark">
+          <div class="splash-title">Socrates</div>
+          <div class="splash-subtitle">苏格拉底式代码探究系统</div>
+        </div>
+
+        <div class="splash-version">v3.1.0</div>
+
+        <!-- Shown when name is already saved -->
+        <button class="splash-enter-btn" id="splashEnterBtn" type="button" style="display: none;">
+          <span class="splash-enter-text" id="splashEnterText">进入学习空间</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+
+        <!-- Shown when no name is saved (first-time) -->
+        <div id="splashNamePrompt" class="splash-name-section" style="display: none;">
+          <div class="splash-divider"></div>
+          <div class="splash-greeting-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="splash-greeting-label">你好，我是你的苏格拉底导师</div>
+          <div class="splash-greeting-sub">为了更好地与你交流，请问我该如何称呼你？</div>
+          <div class="splash-name-field">
+            <input
+              type="text"
+              id="studentNameInput"
+              placeholder="输入你的名字…"
+              class="splash-name-input"
+              maxlength="20"
+              autocomplete="off"
+            />
+          </div>
+          <button class="splash-enter-btn splash-enter-btn--name" id="splashSaveNameBtn" type="button">
+            <span>开启学习之旅</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════ CHAT HOME ═══════════ -->
+    <section class="chat-home" id="chatHome">
+      <div class="home-bg-blobs" aria-hidden="true">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+        <div class="bg-blob blob-4"></div>
+      </div>
+      <canvas class="home-bg-canvas" id="homeBgCanvas" aria-hidden="true"></canvas>
+      <div class="chat-home-inner">
+
+        <!-- Top Nav Bar -->
+        <div class="home-top-bar">
+          <div class="home-logo">苏格拉底</div>
+          <div class="home-header-btns">
+            <button class="home-icon-btn" id="homeThemeToggleBtn" type="button" title="切换主题" aria-label="切换主题">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button class="home-icon-btn" id="homeOpenDrawerBtn" type="button" title="设置与学习文件" aria-label="打开设置面板">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V20h-3v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3v-3h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V4h3v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v3h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Centered Greeting Area -->
+        <div class="home-greeting-hero">
+          <div class="home-greeting-label" id="homeGreetingLabel">早上好，<span class="student-name-highlight">同学</span></div>
+          <div class="home-greeting-sub">准备好继续探索和学习了吗？</div>
+        </div>
+
+        <!-- Search bar -->
+        <div class="home-search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="homeSearchInput" type="search" placeholder="搜索对话内容、代码、知识…" autocomplete="off" />
+          <button class="home-search-submit" id="homeSearchSubmitBtn" type="button" title="搜索" aria-label="搜索">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m12 19 0-14"/><path d="m5 12 7-7 7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Primary action -->
+        <div class="home-actions" style="display: flex; gap: 12px; align-items: center;">
+          <button class="home-action-btn primary" id="homeOpenFileBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+            <span>新建聊天</span>
+          </button>
+        </div>
+
+        <!-- Section header -->
+        <div class="home-section-header">
+          <span class="home-section-title">近期对话</span>
+          <a class="home-section-link" id="homeViewAllLink" href="#">查看全部 →</a>
+        </div>
+
+        <!-- Chat list -->
+        <div class="home-chat-list" id="homeChatList">
+          <div class="home-empty">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>还没有聊天记录</span>
+            <span class="home-empty-sub">打开一个代码文件开始吧</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <div class="app-shell" id="appShell">
+
+      <!-- ── TOP BAR ── -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="top-bar-btn back-home-btn" id="backHomeBtn" type="button" title="返回聊天首页" aria-label="返回聊天首页">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <div class="brand-wordmark">
+            <div class="brand-icon">
+              <img class="brand-mark" src="./assets/standard.png" alt="" width="20" height="20" />
+            </div>
+            <span class="brand-name">Socrates</span>
+          </div>
+          <div class="chat-titlebar">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <strong id="activeChatTitle">未选择聊天</strong>
+            </div>
+            <span id="activeChatFile">请选择一个 Python 文件</span>
+          </div>
+        </div>
+
+        <nav class="top-bar-center" aria-label="引导流程">
+          <div class="pipeline">
+            <div class="pipe-step active" id="step-observe"><span class="pipe-num">1</span><span class="pipe-label">观察</span></div>
+            <div class="pipe-connector"></div>
+            <div class="pipe-step" id="step-guess"><span class="pipe-num">2</span><span class="pipe-label">猜想</span></div>
+            <div class="pipe-connector"></div>
+            <div class="pipe-step" id="step-verify"><span class="pipe-num">3</span><span class="pipe-label">验证</span></div>
+            <div class="pipe-connector"></div>
+            <div class="pipe-step" id="step-fix"><span class="pipe-num">4</span><span class="pipe-label">修正</span></div>
+          </div>
+          <div class="challenge-tabs" id="challengeTabs" hidden aria-label="定位点标签"></div>
+        </nav>
+
+        <div class="top-bar-right">
+          <span class="session-badge" id="sessionBadge" title="本次聊天记录数">0 条记录</span>
+          <span class="dot" id="connectionDot"></span>
+          <button class="top-bar-btn" id="openDrawer" type="button" title="设置与学习文件" aria-label="打开设置面板">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V20h-3v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3v-3h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V4h3v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v3h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ── MAIN WORKSPACE ── -->
+      <main class="main">
+        <div class="workspace">
+
+          <!-- ── LEFT: Code & Terminal ── -->
+          <div class="pane pane-code">
+            <div class="pane-header">
+              <span class="pane-title">
+                <svg viewBox="0 0 24 24" class="pane-icon"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                <span id="primaryPaneTitleText">代码</span>
+              </span>
+              <div class="pane-toolbar">
+                <select id="language" class="select-compact">
+                  <option value="python">Python</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="cpp">C++</option>
+                  <option value="java">Java</option>
+                </select>
+                <button class="btn-icon-small" id="openFileBtn" type="button" title="打开文件"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></button>
+                <button class="btn-icon-small" id="newFileBtn" type="button" title="新建文件"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg></button>
+                <button class="btn-icon-small" id="saveFileBtn" type="button" title="保存文件"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></button>
+                <input type="file" id="webFilePicker" style="display:none" accept=".py" />
+              </div>
+            </div>
+            <div class="pane-body">
+              <div class="file-path-bar" id="filePathBar" style="display:none">
+                <span class="file-path-label">📄</span>
+                <span class="file-path-text" id="currentFilePath">未选择</span>
+              </div>
+              <div class="code-editor-wrap" id="codeEditorWrap">
+                <div class="code-editor-header">
+                  <span id="codeFieldLabel" class="field-label">代码片段</span>
+                  <button class="editor-toggle active" id="toggleCodeAnnotations" type="button" aria-pressed="true" title="显示或隐藏语法高亮">高亮 开</button>
+                </div>
+                <div class="code-editor-shell annotations-on" id="codeEditorShell">
+                  <div class="code-line-gutter" id="codeLineGutter" aria-hidden="true"></div>
+                  <div class="code-textarea-cell">
+                    <div class="code-decoration-layer" id="codeDecorationLayer" aria-hidden="true"></div>
+                    <pre class="code-highlight-layer" id="codeHighlightLayer" aria-hidden="true"></pre>
+                    <textarea id="codeInput" spellcheck="false" placeholder="粘贴你的代码，或点击 📁 打开本地文件…"></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="terminal-section">
+                <div class="terminal-header">
+                  <span id="errorFieldLabel" class="field-label">终端</span>
+                  <button class="btn-terminal-run" id="runCodeBtn" type="button" title="运行程序">
+                    <svg viewBox="0 0 24 24" class="btn-run-icon"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                    <span>运行</span>
+                  </button>
+                </div>
+                <textarea id="errorInput" spellcheck="false" placeholder="运行结果或报错信息…" class="textarea-terminal"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── RIGHT: Mentor Conversation ── -->
+          <div class="pane pane-mentor">
+            <div class="pane-header">
+              <span class="pane-title">
+                <svg viewBox="0 0 24 24" class="pane-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z" /></svg>
+                苏格拉底导师
+              </span>
+              <span class="badge waiting" id="responseBadge">等待输入</span>
+            </div>
+
+            <!-- Scrollable conversation area -->
+            <div class="conversation-area" id="conversationArea">
+
+              <!-- Welcome card: shown when no turns -->
+              <div class="welcome-card" id="welcomeCard">
+                <div class="welcome-avatar">
+                  <img src="./assets/socrates-transparent.png" alt="" onerror="this.style.display='none'" />
+                </div>
+                <div class="welcome-text">
+                  <h2 id="mentorModeTitle">我会追问，不会代写</h2>
+                  <p id="mentorModeText">粘贴你的代码和报错，写下当前阶段记录，我会用提问帮你连接证据、判断和验证。</p>
+                </div>
+                <div class="welcome-principles">
+                  <div class="wp-item"><span class="wp-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><b>最小提示</b><span>每轮只给必要线索，不提前泄露修复方案</span></div>
+                  <div class="wp-item"><span class="wp-icon"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7z" /></svg></span><b>保持主动</b><span>想直接要答案时，先回到证据和最小验证</span></div>
+                  <div class="wp-item"><span class="wp-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v6l4 2" /></svg></span><b>复盘记录</b><span>自动保留每轮思考日志，方便课后回顾</span></div>
+                </div>
+                <div class="welcome-actions">
+
+                  <button class="wa-btn" id="welcomeOpenFile" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    打开文件
+                  </button>
+                </div>
+              </div>
+
+              <!-- Turn history: rendered by JS -->
+              <div id="turnHistory"></div>
+
+              <!-- Current student message bubble -->
+              <div class="student-message-card" id="currentStudentMsg" style="display:none">
+                <div class="student-msg-header">
+                  <span class="student-msg-author" id="currentStudentMsgAuthor">学生</span>
+                </div>
+                <div class="student-msg-box" id="currentStudentMsgOutput"></div>
+              </div>
+
+              <!-- Current response area -->
+              <div class="response-card" id="responseCard" style="display:none">
+                <div class="response-card-header">
+                  <div class="response-avatar">
+                    <img src="./assets/socrates-transparent.png" alt="" width="28" height="28" onerror="this.parentElement.textContent='S'" />
+                  </div>
+                  <span class="response-author">苏格拉底导师</span>
+                  <span class="response-time" id="responseTime"></span>
+                  <button class="btn-icon-small" id="copyResponse" type="button" title="复制"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg></button>
+                </div>
+                <div class="response-box" id="responseOutput">
+                  <span class="placeholder">等待你的输入…</span>
+                </div>
+              </div>
+              <!-- Hidden wrapper for typewriter skip button -->
+              <div id="responseWrapper" style="display:none"></div>
+            </div>
+
+            <!-- Analysis Dashboard (Analysis Mode only) -->
+            <div class="analysis-dashboard" id="analysisDashboard" style="display: none;">
+              <!-- 1. Master Mindmap -->
+              <div class="master-mindmap-wrap" id="masterMindmapContainer">
+                <div class="svg-viewport" id="mindmapViewport">
+                  <div class="mindmap-title-bar">
+                    <span class="mindmap-title-badge" id="mindmapTitleBadge">问题定位脑图</span>
+                  </div>
+                  <svg id="mindmapSvg">
+                    <defs>
+                      <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.2" fill="var(--mindmap-grid-dot, rgba(30, 58, 138, 0.08))" />
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#dotGrid)" />
+                    <g id="mindmapViewportGroup" transform="translate(50, 150) scale(1)">
+                      <g id="mindmapLinksGroup"></g>
+                      <g id="mindmapNodesGroup"></g>
+                    </g>
+                  </svg>
+                  <div class="mindmap-controls">
+                    <button class="mindmap-control-btn" id="zoomInBtn" type="button" title="放大">+</button>
+                    <button class="mindmap-control-btn" id="zoomOutBtn" type="button" title="缩小">-</button>
+                    <button class="mindmap-control-btn" id="zoomResetBtn" type="button" title="重置视图">🎯</button>
+                    <button class="mindmap-control-btn" id="mindmapFullscreenBtn" type="button" title="全屏查看" aria-label="全屏查看">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5" /><path d="M16 3h5v5" /><path d="M21 16v5h-5" /><path d="M3 16v5h5" /></svg>
+                    </button>
+                    <button class="mindmap-action-btn secondary" id="closeObservationMapBtn" type="button" hidden>返回</button>
+                  </div>
+                  <!-- Floating Detail Panel -->
+                  <div class="mindmap-detail-panel" id="mindmapDetailPanel" style="display: none;">
+                    <div class="detail-header">
+                      <strong id="detailTitle">节点详情</strong>
+                      <button class="detail-close-btn" id="detailCloseBtn" type="button" title="关闭">×</button>
+                    </div>
+                    <div class="detail-body">
+                      <div class="detail-section">
+                        <span class="detail-label">节点类型</span>
+                        <span class="detail-val" id="detailType">-</span>
+                      </div>
+                      <div class="detail-section">
+                        <span class="detail-label">描述与分析</span>
+                        <div class="detail-val text-block" id="detailSummary">-</div>
+                      </div>
+                      <div class="detail-section" id="detailStatusSec">
+                        <span class="detail-label">状态</span>
+                        <span class="detail-val" id="detailStatus">-</span>
+                      </div>
+                      <div class="detail-section" id="detailAliasesSec" style="display: none;">
+                        <span class="detail-label">合并别名 (同义词)</span>
+                        <div class="detail-val text-block" id="detailAliases">-</div>
+                      </div>
+                      <div class="detail-section" id="detailEvidenceSec" style="display: none;">
+                        <span class="detail-label">来源证据</span>
+                        <div class="detail-val text-block" id="detailEvidence">-</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom input dock -->
+            <div class="input-dock" id="inputDock">
+              <div class="attachment-preview-bar" id="attachmentPreviewBar" style="display: none;"></div>
+              <div class="input-dock-field">
+                <span id="noteFieldLabel" class="dock-label" hidden></span>
+                <textarea id="learnerNote" placeholder="写下当前阶段的思考…" aria-label="阶段记录" class="dock-textarea" rows="2"></textarea>
+              </div>
+              <div class="input-dock-bar">
+                <div class="input-dock-left">
+                  <button class="wa-btn dock-collapse-btn" id="toggleInputDockBtn" type="button" title="收起输入区" aria-label="收起输入区" aria-expanded="true">
+                    <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+                    <span>收起</span>
+                  </button>
+                  <button class="wa-btn dock-upload-btn" id="uploadAttachmentBtn" type="button" title="上传文件或照片">
+                    <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span>上传</span>
+                  </button>
+                  <input type="file" id="attachmentFilePicker" style="display:none" multiple accept="image/*,.txt,.py,.js,.java,.cpp,.json,.csv,.md,.pdf" />
+                </div>
+                <div class="input-dock-actions">
+                  <span class="shortcut-hint">Ctrl + Enter</span>
+                  <button class="btn-ghost challenge-pass-btn" id="passChallengeBtn" type="button" hidden>确认脑图，开始定位练习</button>
+                  <button class="btn-primary" id="diagnose" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4m-7.07-14.07 2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4m-14.07 7.07 2.83-2.83M16.24 7.76l2.83-2.83" /></svg>
+                    <span>开始引导</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- ═══════════ VERIFICATION CONFIRM MODAL ═══════════ -->
+      <div class="modal-backdrop" id="verificationPromptModal" aria-hidden="true">
+        <div class="modal-card verify-confirm-card">
+          <div class="modal-header">
+            <div class="modal-title">
+              <svg viewBox="0 0 24 24" class="modal-icon"><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>
+              <span>准备进入验证</span>
+            </div>
+            <span class="modal-subtitle">先确认你的猜想，再进入临时代码副本做最小测试</span>
+          </div>
+          <div class="verify-confirm-body">
+            <p>下一步不会修改左侧原文件。你会进入一个可编辑的临时代码窗口，用它来验证当前猜想是否被输出结果支持。</p>
+            <p>如果你还没有想清楚“我怀疑哪里、为什么”，可以先返回猜想期再补一句。</p>
+          </div>
+          <div class="modal-footer">
+            <div class="footer-question">准备好把猜想交给一次小实验了吗？</div>
+            <div class="footer-actions">
+              <button class="wa-btn" id="verificationPromptBackBtn" type="button">返回猜想</button>
+              <button class="wa-btn primary-confirm" id="verificationPromptConfirmBtn" type="button">确定进入验证</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ VERIFICATION MODAL ═══════════ -->
+      <div class="modal-backdrop" id="verificationModal" aria-hidden="true">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div class="modal-title">
+              <svg viewBox="0 0 24 24" class="modal-icon"><polygon points="12 2 2 22 22 22 12 2" /></svg>
+              <span>临时验证窗口</span>
+            </div>
+            <span class="modal-subtitle">把原代码副本改成最小验证代码，运行不会影响左侧文件</span>
+          </div>
+          <div class="modal-body">
+            <div class="sandbox-code-section">
+              <div class="section-label">可编辑验证代码</div>
+              <div class="sandbox-editor-shell" id="sandboxEditorShell">
+                <pre class="sandbox-highlight-layer" id="sandboxHighlightLayer" aria-hidden="true"></pre>
+                <textarea id="sandboxCodeInput" spellcheck="false" placeholder="改成能验证当前猜想的最小代码。例如：添加 print、缩小输入范围、只保留相关分支。"></textarea>
+              </div>
+            </div>
+            <div class="sandbox-terminal-section">
+              <div class="terminal-header">
+                <span class="section-label">验证控制台 (临时运行进程)</span>
+                <button class="btn-terminal-run" id="runSandboxCodeBtn" type="button">
+                  <svg viewBox="0 0 24 24" class="btn-run-icon"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                  <span>运行测试</span>
+                </button>
+              </div>
+              <textarea id="sandboxTerminalOutput" spellcheck="false" class="textarea-terminal" readonly></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="footer-question">你从这次运行结果里确认了什么？</div>
+            <div class="footer-actions">
+              <button class="wa-btn" id="verificationFailedBtn" type="button" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;">记录验证问题</button>
+              <button class="wa-btn" id="verificationSuccessBtn" type="button" style="background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3); color: #34d399; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;" disabled>我认为符合预期</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ VERIFICATION CHOICE MODAL ═══════════ -->
+      <div class="modal-backdrop" id="verificationChoiceModal" aria-hidden="true">
+        <div class="modal-card verify-confirm-card">
+          <div class="modal-header">
+            <div class="modal-title">
+              <svg viewBox="0 0 24 24" class="modal-icon"><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>
+              <span>哪个版本更好？</span>
+            </div>
+            <span class="modal-subtitle">验证没有支持你的猜想，由你决定下一步</span>
+          </div>
+          <div class="verify-confirm-body">
+            <p>这次验证没有支持你的猜想。对比验证窗口里的修改版和左侧原代码，你认为哪个版本更好？</p>
+          </div>
+          <div class="modal-footer">
+            <div class="footer-question">选择一个方向继续：</div>
+            <div class="footer-actions">
+              <button class="wa-btn" id="chooseOldVersionBtn" type="button">老版本更好：回到猜想阶段重来</button>
+              <button class="wa-btn primary-confirm" id="chooseNewVersionBtn" type="button">新版本更好：覆盖原代码并重新开始</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ VERIFICATION OVERWRITE MODAL ═══════════ -->
+      <div class="modal-backdrop" id="verificationOverwriteModal" aria-hidden="true">
+        <div class="modal-card verify-confirm-card">
+          <div class="modal-header">
+            <div class="modal-title">
+              <svg viewBox="0 0 24 24" class="modal-icon"><polygon points="12 2 2 22 22 22 12 2" /></svg>
+              <span>验证通过</span>
+            </div>
+            <span class="modal-subtitle">验证结果支持你的猜想</span>
+          </div>
+          <div class="verify-confirm-body">
+            <p>是否用验证窗口中的代码覆盖原文件并保存到磁盘？</p>
+          </div>
+          <div class="modal-footer">
+            <div class="footer-question">选择如何处理原文件：</div>
+            <div class="footer-actions">
+              <button class="wa-btn" id="overwriteSkipBtn" type="button">不覆盖，我自己改</button>
+              <button class="wa-btn primary-confirm" id="overwriteConfirmBtn" type="button">覆盖并保存</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- ═══════════ TOAST CONTAINER ═══════════ -->
+      <div class="toast-container" id="toastContainer"></div>
+
+      <!-- ═══════════ DRAWER ═══════════ -->
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <aside class="drawer" id="drawer">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-title">设置与学习文件</div>
+            <div class="drawer-subtitle">模型配置 · 对话记录 · 教师/研究数据</div>
+          </div>
+          <button class="btn-icon-small" id="closeDrawer" type="button" title="关闭"><svg viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        </div>
+        <div class="drawer-body">
+          <div class="drawer-section">
+            <div class="section-label">导师</div>
+            <div class="mentor-identity">
+              <div class="mentor-avatar"><img class="asset-logo" src="./assets/socrates-transparent.png" alt="苏格拉底" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="mentor-avatar-placeholder" style="display:none">S</div></div>
+              <div class="mentor-meta"><div class="mentor-name">苏格拉底导师</div><div class="mentor-desc">先看证据，再改代码。每一次报错都是一次推理训练。</div></div>
+            </div>
+          </div>
+          <div class="drawer-section">
+            <div class="section-label" style="display:flex;align-items:center;justify-content:space-between"><span>模型配置</span></div>
+            <div class="model-menu-card">
+              <label class="model-menu-label" for="modelSelectButton">模型</label>
+              <div class="model-menu-row">
+                <input type="hidden" id="modelSelect" value="auto" />
+                <div class="model-combobox" id="modelCombobox">
+                  <button class="model-menu-button" id="modelSelectButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="model-menu-copy"><span class="model-menu-title" id="selectedModelName">DeepSeek</span><span class="model-menu-provider" id="selectedModelProvider">DeepSeek</span><span class="model-menu-id" id="selectedModelId">deepseek-v4-flash</span></span>
+                    <svg class="model-menu-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                  <div class="model-menu-panel" id="modelMenuPanel" role="listbox" aria-label="模型列表" hidden>
+                    <div class="model-menu-section">默认模型</div>
+                    <button class="model-menu-option selected" type="button" role="option" aria-selected="true" data-model-option="auto"><span class="model-option-main"><span class="model-option-name">DeepSeek</span><span class="model-option-provider">DeepSeek</span></span><span class="model-option-id">deepseek-v4-flash</span><span class="model-option-check"></span></button>
+                    <div class="model-menu-section">自定义</div>
+                    <button class="model-menu-option" type="button" role="option" aria-selected="false" data-model-option="custom"><span class="model-option-main"><span class="model-option-name">自定义模型</span><span class="model-option-provider">手动配置 API 服务</span></span><span class="model-option-id">填写 Model ID / Base URL</span><span class="model-option-check"></span></button>
+                  </div>
+                </div>
+                <button class="model-settings-trigger" id="openModelSettings" type="button" title="高级设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V20h-3v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3v-3h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V4h3v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v3h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg></button>
+              </div>
+              <div class="model-summary" id="modelSummary">DeepSeek / deepseek-v4-flash / https://api.deepseek.com</div>
+            </div>
+          </div>
+          <div class="drawer-section">
+            <div class="section-label">界面风格</div>
+            <div class="model-menu-card">
+              <label class="model-menu-label" for="themeSelect">主题选择</label>
+              <select id="themeSelect" class="select-compact" style="width: 100%; padding: 8px 12px; font-family: var(--font-body); font-size: 12px; background: var(--bg-input); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); color: var(--text-primary); outline: none; cursor: pointer;">
+                <option value="light">极简明亮 (默认)</option>
+                <option value="default">深邃暗蓝</option>
+                <option value="purple">梦幻极光紫</option>
+                <option value="cyber">赛博霓虹绿</option>
+              </select>
+            </div>
+          </div>
+          <div class="drawer-section">
+            <div class="section-label">个人设置</div>
+            <div class="model-menu-card" style="display: flex; flex-direction: column; gap: 8px;">
+              <label class="model-menu-label" for="studentNameSettingInput">我的名字</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="studentNameSettingInput" placeholder="输入你的名字..." style="flex: 1; padding: 6px 12px; font-family: var(--font-body); font-size: 12px; background: var(--bg-input); border: 1px solid var(--border-mid); border-radius: var(--radius-sm); color: var(--text-primary); outline: none;" />
+                <button class="wa-btn" id="saveNameSettingBtn" type="button" style="padding: 6px 12px; border-radius: var(--radius-sm); font-size: 11px; white-space: nowrap; margin-top: 0;">保存</button>
+              </div>
+            </div>
+          </div>
+          <div class="drawer-section records-section">
+            <div class="section-label" style="display:flex;align-items:center;justify-content:space-between"><span>学习画像</span><button class="btn-icon-small" id="refreshRecords" type="button" title="刷新"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v6h6" /></svg></button></div>
+            <div class="record-tabs" id="recordCategoryTabs" role="tablist">
+              <button class="record-tab active" type="button" role="tab" aria-selected="true" data-record-category="profile">学生画像</button>
+              <button class="record-tab" type="button" role="tab" aria-selected="false" data-record-category="issues">知识点摘要</button>
+            </div>
+            <div class="record-folder"><span class="record-folder-label">📁</span><strong id="recordFolderName">student-memory</strong><small id="recordFolderPath">准备中…</small></div>
+            <div class="record-list" id="recordList" role="listbox"><div class="record-empty">暂无记录。</div></div>
+            <div class="record-editor-card">
+              <div class="record-editor-header"><span id="activeRecordName">未选择文件</span><div class="record-editor-actions"><button class="btn-icon-small" id="saveRecord" type="button" title="保存"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" /><path d="M17 21v-8H7v8" /><path d="M7 3v5h8" /></svg></button><button class="btn-icon-small danger" id="deleteRecord" type="button" title="删除"><svg viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="m19 6-1 14H6L5 6" /></svg></button></div></div>
+              <textarea id="recordEditor" spellcheck="false" placeholder="完成一次教学后会在这里显示全局画像。"></textarea>
+              <div class="record-status" id="recordStatus">全局画像和知识点摘要会在学生确认完成修正后更新。</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ═══════════ ADVANCED SETTINGS ═══════════ -->
+      <div class="settings-backdrop" id="modelSettingsBackdrop" hidden></div>
+      <div class="advanced-panel model-settings-popover" id="advancedPanel" hidden role="dialog" aria-modal="true" aria-labelledby="advancedModelName">
+        <div class="advanced-header"><div><span class="advanced-kicker">高级配置</span><strong id="advancedModelName">Auto 高级配置</strong></div><button class="btn-icon-small" id="closeAdvanced" type="button" title="关闭"><svg viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
+        <div class="field"><label for="provider">API 服务</label><select id="provider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option><option value="deepseek" selected>DeepSeek</option><option value="moonshot">Moonshot / Kimi</option><option value="dashscope">Alibaba DashScope / Qwen</option><option value="zhipu">Zhipu GLM</option><option value="xai">xAI</option><option value="openrouter">OpenRouter</option><option value="mistral">Mistral AI</option><option value="groq">Groq</option><option value="siliconflow">SiliconFlow</option></select></div>
+        <div class="field"><label for="model">模型 ID</label><input type="text" id="model" value="deepseek-v4-flash" autocomplete="off" /></div>
+        <div class="field"><label for="apiKey">API Key</label><div class="secret-wrap"><input type="password" id="apiKey" placeholder="粘贴 API Key" autocomplete="off" /><button class="toggle-secret" id="toggleSecret" type="button" aria-label="显示/隐藏"><svg viewBox="0 0 24 24"><path d="M2.1 12S5.6 5.5 12 5.5 21.9 12 21.9 12 18.4 18.5 12 18.5 2.1 12 2.1 12Z" /><circle cx="12" cy="12" r="3" /></svg></button></div></div>
+        <div class="field"><label for="baseUrl">Base URL</label><input type="text" id="baseUrl" value="https://api.deepseek.com" autocomplete="off" /></div>
+        <div class="field"><label for="proxyUrl">代理 URL</label><input type="text" id="proxyUrl" value="http://127.0.0.1:7897" autocomplete="off" /></div>
+        <div class="config-footer"><label class="check-row"><input type="checkbox" id="rememberConfig" checked /> 下次继续使用</label><button class="btn-ghost" id="saveConfig" type="button">保存</button></div>
+      </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+Socratic Debug Mentor visual assets
+
+- Logo, wordmark, and application icon: directly generated from assets/standard.png. The app UI uses the original PNG without redrawing or color reconstruction.
+- Additional Socrates reference images:
+  - File:Socrates (transparent).png, Wikimedia Commons.
+  - File:Bust of Socrates.JPG, Wikimedia Commons.
+
+The downloaded reference images are included as local demo assets so the desktop app can run without loading remote images.

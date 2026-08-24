@@ -1,0 +1,1594 @@
+{
+  "sourceTitle": "廖雪峰 Python3 教程",
+  "pdfFile": "廖雪峰.Python3.教程.pdf",
+  "pageCount": 478,
+  "generatedAt": "2026-06-11",
+  "chapters": [
+    {
+      "id": "py3-1",
+      "number": "1",
+      "title": "Python简介",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 11,
+      "label": "1 Python简介",
+      "keywords": [
+        "Python简介",
+        "1"
+      ]
+    },
+    {
+      "id": "py3-2",
+      "number": "2",
+      "title": "安装Python",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 14,
+      "label": "2 安装Python",
+      "keywords": [
+        "安装Python",
+        "2"
+      ]
+    },
+    {
+      "id": "py3-2-1",
+      "number": "2.1",
+      "title": "Python解释器",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "label": "2.1 Python解释器",
+      "keywords": [
+        "Python解释器",
+        "2.1"
+      ]
+    },
+    {
+      "id": "py3-3",
+      "number": "3",
+      "title": "第一个Python程序",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 18,
+      "label": "3 第一个Python程序",
+      "keywords": [
+        "第一个Python程序",
+        "3"
+      ]
+    },
+    {
+      "id": "py3-3-1",
+      "number": "3.1",
+      "title": "使用文本编辑器",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 23,
+      "label": "3.1 使用文本编辑器",
+      "keywords": [
+        "使用文本编辑器",
+        "3.1"
+      ]
+    },
+    {
+      "id": "py3-3-2",
+      "number": "3.2",
+      "title": "Python代码运行助手",
+      "level": 2,
+      "pageStart": 24,
+      "pageEnd": 25,
+      "label": "3.2 Python代码运行助手",
+      "keywords": [
+        "Python代码运行助手",
+        "3.2"
+      ]
+    },
+    {
+      "id": "py3-3-3",
+      "number": "3.3",
+      "title": "输入和输出",
+      "level": 2,
+      "pageStart": 26,
+      "pageEnd": 29,
+      "label": "3.3 输入和输出",
+      "keywords": [
+        "输入和输出",
+        "3.3"
+      ]
+    },
+    {
+      "id": "py3-4",
+      "number": "4",
+      "title": "Python基础",
+      "level": 1,
+      "pageStart": 30,
+      "pageEnd": 30,
+      "label": "4 Python基础",
+      "keywords": [
+        "Python基础",
+        "4"
+      ]
+    },
+    {
+      "id": "py3-4-1",
+      "number": "4.1",
+      "title": "数据类型和变量",
+      "level": 2,
+      "pageStart": 31,
+      "pageEnd": 38,
+      "label": "4.1 数据类型和变量",
+      "keywords": [
+        "数据类型和变量",
+        "4.1"
+      ]
+    },
+    {
+      "id": "py3-4-2",
+      "number": "4.2",
+      "title": "字符串和编码",
+      "level": 2,
+      "pageStart": 39,
+      "pageEnd": 46,
+      "label": "4.2 字符串和编码",
+      "keywords": [
+        "字符串和编码",
+        "4.2"
+      ]
+    },
+    {
+      "id": "py3-4-3",
+      "number": "4.3",
+      "title": "使用list和tuple",
+      "level": 2,
+      "pageStart": 47,
+      "pageEnd": 52,
+      "label": "4.3 使用list和tuple",
+      "keywords": [
+        "使用list和tuple",
+        "4.3"
+      ]
+    },
+    {
+      "id": "py3-4-4",
+      "number": "4.4",
+      "title": "条件判断",
+      "level": 2,
+      "pageStart": 53,
+      "pageEnd": 56,
+      "label": "4.4 条件判断",
+      "keywords": [
+        "条件判断",
+        "4.4"
+      ]
+    },
+    {
+      "id": "py3-4-5",
+      "number": "4.5",
+      "title": "循环",
+      "level": 2,
+      "pageStart": 57,
+      "pageEnd": 59,
+      "label": "4.5 循环",
+      "keywords": [
+        "循环",
+        "4.5"
+      ]
+    },
+    {
+      "id": "py3-4-6",
+      "number": "4.6",
+      "title": "使用dict和set",
+      "level": 2,
+      "pageStart": 60,
+      "pageEnd": 65,
+      "label": "4.6 使用dict和set",
+      "keywords": [
+        "使用dict和set",
+        "4.6"
+      ]
+    },
+    {
+      "id": "py3-5",
+      "number": "5",
+      "title": "函数",
+      "level": 1,
+      "pageStart": 66,
+      "pageEnd": 67,
+      "label": "5 函数",
+      "keywords": [
+        "函数",
+        "5"
+      ]
+    },
+    {
+      "id": "py3-5-1",
+      "number": "5.1",
+      "title": "调用函数",
+      "level": 2,
+      "pageStart": 68,
+      "pageEnd": 70,
+      "label": "5.1 调用函数",
+      "keywords": [
+        "调用函数",
+        "5.1"
+      ]
+    },
+    {
+      "id": "py3-5-2",
+      "number": "5.2",
+      "title": "定义函数",
+      "level": 2,
+      "pageStart": 71,
+      "pageEnd": 75,
+      "label": "5.2 定义函数",
+      "keywords": [
+        "定义函数",
+        "5.2"
+      ]
+    },
+    {
+      "id": "py3-5-3",
+      "number": "5.3",
+      "title": "函数的参数",
+      "level": 2,
+      "pageStart": 76,
+      "pageEnd": 86,
+      "label": "5.3 函数的参数",
+      "keywords": [
+        "函数的参数",
+        "5.3"
+      ]
+    },
+    {
+      "id": "py3-5-4",
+      "number": "5.4",
+      "title": "递归函数",
+      "level": 2,
+      "pageStart": 87,
+      "pageEnd": 90,
+      "label": "5.4 递归函数",
+      "keywords": [
+        "递归函数",
+        "5.4"
+      ]
+    },
+    {
+      "id": "py3-6",
+      "number": "6",
+      "title": "高级特性",
+      "level": 1,
+      "pageStart": 91,
+      "pageEnd": 91,
+      "label": "6 高级特性",
+      "keywords": [
+        "高级特性",
+        "6"
+      ]
+    },
+    {
+      "id": "py3-6-1",
+      "number": "6.1",
+      "title": "切片",
+      "level": 2,
+      "pageStart": 92,
+      "pageEnd": 94,
+      "label": "6.1 切片",
+      "keywords": [
+        "切片",
+        "6.1"
+      ]
+    },
+    {
+      "id": "py3-6-2",
+      "number": "6.2",
+      "title": "迭代",
+      "level": 2,
+      "pageStart": 95,
+      "pageEnd": 97,
+      "label": "6.2 迭代",
+      "keywords": [
+        "迭代",
+        "6.2"
+      ]
+    },
+    {
+      "id": "py3-6-3",
+      "number": "6.3",
+      "title": "列表生成式",
+      "level": 2,
+      "pageStart": 98,
+      "pageEnd": 100,
+      "label": "6.3 列表生成式",
+      "keywords": [
+        "列表生成式",
+        "6.3"
+      ]
+    },
+    {
+      "id": "py3-6-4",
+      "number": "6.4",
+      "title": "生成器",
+      "level": 2,
+      "pageStart": 101,
+      "pageEnd": 107,
+      "label": "6.4 生成器",
+      "keywords": [
+        "生成器",
+        "6.4"
+      ]
+    },
+    {
+      "id": "py3-6-5",
+      "number": "6.5",
+      "title": "迭代器",
+      "level": 2,
+      "pageStart": 108,
+      "pageEnd": 110,
+      "label": "6.5 迭代器",
+      "keywords": [
+        "迭代器",
+        "6.5"
+      ]
+    },
+    {
+      "id": "py3-7",
+      "number": "7",
+      "title": "函数式编程",
+      "level": 1,
+      "pageStart": 111,
+      "pageEnd": 111,
+      "label": "7 函数式编程",
+      "keywords": [
+        "函数式编程",
+        "7"
+      ]
+    },
+    {
+      "id": "py3-7-1",
+      "number": "7.1",
+      "title": "高阶函数",
+      "level": 2,
+      "pageStart": 112,
+      "pageEnd": 114,
+      "label": "7.1 高阶函数",
+      "keywords": [
+        "高阶函数",
+        "7.1"
+      ]
+    },
+    {
+      "id": "py3-7-1-1",
+      "number": "7.1.1",
+      "title": "map/reduce",
+      "level": 3,
+      "pageStart": 115,
+      "pageEnd": 119,
+      "label": "7.1.1 map/reduce",
+      "keywords": [
+        "map/reduce",
+        "7.1.1"
+      ]
+    },
+    {
+      "id": "py3-7-1-2",
+      "number": "7.1.2",
+      "title": "filter",
+      "level": 3,
+      "pageStart": 120,
+      "pageEnd": 122,
+      "label": "7.1.2 filter",
+      "keywords": [
+        "filter",
+        "7.1.2"
+      ]
+    },
+    {
+      "id": "py3-7-1-3",
+      "number": "7.1.3",
+      "title": "sorted",
+      "level": 3,
+      "pageStart": 123,
+      "pageEnd": 125,
+      "label": "7.1.3 sorted",
+      "keywords": [
+        "sorted",
+        "7.1.3"
+      ]
+    },
+    {
+      "id": "py3-7-2",
+      "number": "7.2",
+      "title": "返回函数",
+      "level": 2,
+      "pageStart": 126,
+      "pageEnd": 128,
+      "label": "7.2 返回函数",
+      "keywords": [
+        "返回函数",
+        "7.2"
+      ]
+    },
+    {
+      "id": "py3-7-3",
+      "number": "7.3",
+      "title": "匿名函数",
+      "level": 2,
+      "pageStart": 129,
+      "pageEnd": 129,
+      "label": "7.3 匿名函数",
+      "keywords": [
+        "匿名函数",
+        "7.3"
+      ]
+    },
+    {
+      "id": "py3-7-4",
+      "number": "7.4",
+      "title": "装饰器",
+      "level": 2,
+      "pageStart": 130,
+      "pageEnd": 133,
+      "label": "7.4 装饰器",
+      "keywords": [
+        "装饰器",
+        "7.4"
+      ]
+    },
+    {
+      "id": "py3-7-5",
+      "number": "7.5",
+      "title": "偏函数",
+      "level": 2,
+      "pageStart": 134,
+      "pageEnd": 136,
+      "label": "7.5 偏函数",
+      "keywords": [
+        "偏函数",
+        "7.5"
+      ]
+    },
+    {
+      "id": "py3-8",
+      "number": "8",
+      "title": "模块",
+      "level": 1,
+      "pageStart": 137,
+      "pageEnd": 139,
+      "label": "8 模块",
+      "keywords": [
+        "模块",
+        "8"
+      ]
+    },
+    {
+      "id": "py3-8-1",
+      "number": "8.1",
+      "title": "使用模块",
+      "level": 2,
+      "pageStart": 140,
+      "pageEnd": 142,
+      "label": "8.1 使用模块",
+      "keywords": [
+        "使用模块",
+        "8.1"
+      ]
+    },
+    {
+      "id": "py3-8-2",
+      "number": "8.2",
+      "title": "安装第三方模块",
+      "level": 2,
+      "pageStart": 143,
+      "pageEnd": 144,
+      "label": "8.2 安装第三方模块",
+      "keywords": [
+        "安装第三方模块",
+        "8.2"
+      ]
+    },
+    {
+      "id": "py3-9",
+      "number": "9",
+      "title": "面向对象编程",
+      "level": 1,
+      "pageStart": 145,
+      "pageEnd": 146,
+      "label": "9 面向对象编程",
+      "keywords": [
+        "面向对象编程",
+        "9"
+      ]
+    },
+    {
+      "id": "py3-9-1",
+      "number": "9.1",
+      "title": "类和实例",
+      "level": 2,
+      "pageStart": 147,
+      "pageEnd": 150,
+      "label": "9.1 类和实例",
+      "keywords": [
+        "类和实例",
+        "9.1"
+      ]
+    },
+    {
+      "id": "py3-9-2",
+      "number": "9.2",
+      "title": "访问限制",
+      "level": 2,
+      "pageStart": 151,
+      "pageEnd": 153,
+      "label": "9.2 访问限制",
+      "keywords": [
+        "访问限制",
+        "9.2"
+      ]
+    },
+    {
+      "id": "py3-9-3",
+      "number": "9.3",
+      "title": "继承和多态",
+      "level": 2,
+      "pageStart": 154,
+      "pageEnd": 159,
+      "label": "9.3 继承和多态",
+      "keywords": [
+        "继承和多态",
+        "9.3"
+      ]
+    },
+    {
+      "id": "py3-9-4",
+      "number": "9.4",
+      "title": "获取对象信息",
+      "level": 2,
+      "pageStart": 160,
+      "pageEnd": 166,
+      "label": "9.4 获取对象信息",
+      "keywords": [
+        "获取对象信息",
+        "9.4"
+      ]
+    },
+    {
+      "id": "py3-9-5",
+      "number": "9.5",
+      "title": "实例属性和类属性",
+      "level": 2,
+      "pageStart": 167,
+      "pageEnd": 168,
+      "label": "9.5 实例属性和类属性",
+      "keywords": [
+        "实例属性和类属性",
+        "9.5"
+      ]
+    },
+    {
+      "id": "py3-10",
+      "number": "10",
+      "title": "面向对象高级编程",
+      "level": 1,
+      "pageStart": 169,
+      "pageEnd": 169,
+      "label": "10 面向对象高级编程",
+      "keywords": [
+        "面向对象高级编程",
+        "10"
+      ]
+    },
+    {
+      "id": "py3-10-1",
+      "number": "10.1",
+      "title": "使用__slots__",
+      "level": 2,
+      "pageStart": 170,
+      "pageEnd": 172,
+      "label": "10.1 使用__slots__",
+      "keywords": [
+        "使用__slots__",
+        "10.1"
+      ]
+    },
+    {
+      "id": "py3-10-2",
+      "number": "10.2",
+      "title": "使用@property",
+      "level": 2,
+      "pageStart": 173,
+      "pageEnd": 175,
+      "label": "10.2 使用@property",
+      "keywords": [
+        "使用@property",
+        "10.2"
+      ]
+    },
+    {
+      "id": "py3-10-3",
+      "number": "10.3",
+      "title": "多重继承",
+      "level": 2,
+      "pageStart": 176,
+      "pageEnd": 180,
+      "label": "10.3 多重继承",
+      "keywords": [
+        "多重继承",
+        "10.3"
+      ]
+    },
+    {
+      "id": "py3-10-4",
+      "number": "10.4",
+      "title": "定制类",
+      "level": 2,
+      "pageStart": 181,
+      "pageEnd": 189,
+      "label": "10.4 定制类",
+      "keywords": [
+        "定制类",
+        "10.4"
+      ]
+    },
+    {
+      "id": "py3-10-5",
+      "number": "10.5",
+      "title": "使用枚举类",
+      "level": 2,
+      "pageStart": 190,
+      "pageEnd": 192,
+      "label": "10.5 使用枚举类",
+      "keywords": [
+        "使用枚举类",
+        "10.5"
+      ]
+    },
+    {
+      "id": "py3-10-6",
+      "number": "10.6",
+      "title": "使用元类",
+      "level": 2,
+      "pageStart": 193,
+      "pageEnd": 199,
+      "label": "10.6 使用元类",
+      "keywords": [
+        "使用元类",
+        "10.6"
+      ]
+    },
+    {
+      "id": "py3-11",
+      "number": "11",
+      "title": "错误、调试和测试",
+      "level": 1,
+      "pageStart": 200,
+      "pageEnd": 200,
+      "label": "11 错误、调试和测试",
+      "keywords": [
+        "错误、调试和测试",
+        "11"
+      ]
+    },
+    {
+      "id": "py3-11-1",
+      "number": "11.1",
+      "title": "错误处理",
+      "level": 2,
+      "pageStart": 201,
+      "pageEnd": 209,
+      "label": "11.1 错误处理",
+      "keywords": [
+        "错误处理",
+        "11.1"
+      ]
+    },
+    {
+      "id": "py3-11-2",
+      "number": "11.2",
+      "title": "调试",
+      "level": 2,
+      "pageStart": 210,
+      "pageEnd": 215,
+      "label": "11.2 调试",
+      "keywords": [
+        "调试",
+        "11.2"
+      ]
+    },
+    {
+      "id": "py3-11-3",
+      "number": "11.3",
+      "title": "单元测试",
+      "level": 2,
+      "pageStart": 216,
+      "pageEnd": 220,
+      "label": "11.3 单元测试",
+      "keywords": [
+        "单元测试",
+        "11.3"
+      ]
+    },
+    {
+      "id": "py3-11-4",
+      "number": "11.4",
+      "title": "文档测试",
+      "level": 2,
+      "pageStart": 221,
+      "pageEnd": 224,
+      "label": "11.4 文档测试",
+      "keywords": [
+        "文档测试",
+        "11.4"
+      ]
+    },
+    {
+      "id": "py3-11-5",
+      "number": "11.5",
+      "title": "IO编程",
+      "level": 2,
+      "pageStart": 225,
+      "pageEnd": 226,
+      "label": "11.5 IO编程",
+      "keywords": [
+        "IO编程",
+        "11.5"
+      ]
+    },
+    {
+      "id": "py3-11-6",
+      "number": "11.6",
+      "title": "文件读写",
+      "level": 2,
+      "pageStart": 227,
+      "pageEnd": 230,
+      "label": "11.6 文件读写",
+      "keywords": [
+        "文件读写",
+        "11.6"
+      ]
+    },
+    {
+      "id": "py3-11-7",
+      "number": "11.7",
+      "title": "StringIO和BytesIO",
+      "level": 2,
+      "pageStart": 231,
+      "pageEnd": 232,
+      "label": "11.7 StringIO和BytesIO",
+      "keywords": [
+        "StringIO和BytesIO",
+        "11.7"
+      ]
+    },
+    {
+      "id": "py3-11-8",
+      "number": "11.8",
+      "title": "操作文件和目录",
+      "level": 2,
+      "pageStart": 233,
+      "pageEnd": 236,
+      "label": "11.8 操作文件和目录",
+      "keywords": [
+        "操作文件和目录",
+        "11.8"
+      ]
+    },
+    {
+      "id": "py3-11-9",
+      "number": "11.9",
+      "title": "序列化",
+      "level": 2,
+      "pageStart": 237,
+      "pageEnd": 241,
+      "label": "11.9 序列化",
+      "keywords": [
+        "序列化",
+        "11.9"
+      ]
+    },
+    {
+      "id": "py3-12",
+      "number": "12",
+      "title": "进程和线程",
+      "level": 1,
+      "pageStart": 242,
+      "pageEnd": 243,
+      "label": "12 进程和线程",
+      "keywords": [
+        "进程和线程",
+        "12"
+      ]
+    },
+    {
+      "id": "py3-12-1",
+      "number": "12.1",
+      "title": "多进程",
+      "level": 2,
+      "pageStart": 244,
+      "pageEnd": 250,
+      "label": "12.1 多进程",
+      "keywords": [
+        "多进程",
+        "12.1"
+      ]
+    },
+    {
+      "id": "py3-12-2",
+      "number": "12.2",
+      "title": "多线程",
+      "level": 2,
+      "pageStart": 251,
+      "pageEnd": 256,
+      "label": "12.2 多线程",
+      "keywords": [
+        "多线程",
+        "12.2"
+      ]
+    },
+    {
+      "id": "py3-12-3",
+      "number": "12.3",
+      "title": "ThreadLocal",
+      "level": 2,
+      "pageStart": 257,
+      "pageEnd": 259,
+      "label": "12.3 ThreadLocal",
+      "keywords": [
+        "ThreadLocal",
+        "12.3"
+      ]
+    },
+    {
+      "id": "py3-12-4",
+      "number": "12.4",
+      "title": "进程 vs. 线程",
+      "level": 2,
+      "pageStart": 260,
+      "pageEnd": 262,
+      "label": "12.4 进程 vs. 线程",
+      "keywords": [
+        "进程 vs. 线程",
+        "12.4"
+      ]
+    },
+    {
+      "id": "py3-12-5",
+      "number": "12.5",
+      "title": "分布式进程",
+      "level": 2,
+      "pageStart": 263,
+      "pageEnd": 267,
+      "label": "12.5 分布式进程",
+      "keywords": [
+        "分布式进程",
+        "12.5"
+      ]
+    },
+    {
+      "id": "py3-13",
+      "number": "13",
+      "title": "正则表达式",
+      "level": 1,
+      "pageStart": 268,
+      "pageEnd": 273,
+      "label": "13 正则表达式",
+      "keywords": [
+        "正则表达式",
+        "13"
+      ]
+    },
+    {
+      "id": "py3-14",
+      "number": "14",
+      "title": "常用内建模块",
+      "level": 1,
+      "pageStart": 274,
+      "pageEnd": 274,
+      "label": "14 常用内建模块",
+      "keywords": [
+        "常用内建模块",
+        "14"
+      ]
+    },
+    {
+      "id": "py3-14-1",
+      "number": "14.1",
+      "title": "datetime",
+      "level": 2,
+      "pageStart": 275,
+      "pageEnd": 280,
+      "label": "14.1 datetime",
+      "keywords": [
+        "datetime",
+        "14.1"
+      ]
+    },
+    {
+      "id": "py3-14-2",
+      "number": "14.2",
+      "title": "collections",
+      "level": 2,
+      "pageStart": 281,
+      "pageEnd": 284,
+      "label": "14.2 collections",
+      "keywords": [
+        "collections",
+        "14.2"
+      ]
+    },
+    {
+      "id": "py3-14-3",
+      "number": "14.3",
+      "title": "base64",
+      "level": 2,
+      "pageStart": 285,
+      "pageEnd": 287,
+      "label": "14.3 base64",
+      "keywords": [
+        "base64",
+        "14.3"
+      ]
+    },
+    {
+      "id": "py3-14-4",
+      "number": "14.4",
+      "title": "struct",
+      "level": 2,
+      "pageStart": 288,
+      "pageEnd": 289,
+      "label": "14.4 struct",
+      "keywords": [
+        "struct",
+        "14.4"
+      ]
+    },
+    {
+      "id": "py3-14-5",
+      "number": "14.5",
+      "title": "hashlib",
+      "level": 2,
+      "pageStart": 290,
+      "pageEnd": 294,
+      "label": "14.5 hashlib",
+      "keywords": [
+        "hashlib",
+        "14.5"
+      ]
+    },
+    {
+      "id": "py3-14-6",
+      "number": "14.6",
+      "title": "itertools",
+      "level": 2,
+      "pageStart": 295,
+      "pageEnd": 297,
+      "label": "14.6 itertools",
+      "keywords": [
+        "itertools",
+        "14.6"
+      ]
+    },
+    {
+      "id": "py3-14-7",
+      "number": "14.7",
+      "title": "XML",
+      "level": 2,
+      "pageStart": 298,
+      "pageEnd": 301,
+      "label": "14.7 XML",
+      "keywords": [
+        "XML",
+        "14.7"
+      ]
+    },
+    {
+      "id": "py3-14-8",
+      "number": "14.8",
+      "title": "HTMLParser",
+      "level": 2,
+      "pageStart": 302,
+      "pageEnd": 303,
+      "label": "14.8 HTMLParser",
+      "keywords": [
+        "HTMLParser",
+        "14.8"
+      ]
+    },
+    {
+      "id": "py3-14-9",
+      "number": "14.9",
+      "title": "urllib",
+      "level": 2,
+      "pageStart": 304,
+      "pageEnd": 307,
+      "label": "14.9 urllib",
+      "keywords": [
+        "urllib",
+        "14.9"
+      ]
+    },
+    {
+      "id": "py3-15",
+      "number": "15",
+      "title": "常用第三方模块",
+      "level": 1,
+      "pageStart": 308,
+      "pageEnd": 308,
+      "label": "15 常用第三方模块",
+      "keywords": [
+        "常用第三方模块",
+        "15"
+      ]
+    },
+    {
+      "id": "py3-15-1",
+      "number": "15.1",
+      "title": "PIL",
+      "level": 2,
+      "pageStart": 309,
+      "pageEnd": 312,
+      "label": "15.1 PIL",
+      "keywords": [
+        "PIL",
+        "15.1"
+      ]
+    },
+    {
+      "id": "py3-16",
+      "number": "16",
+      "title": "virtualenv",
+      "level": 1,
+      "pageStart": 313,
+      "pageEnd": 314,
+      "label": "16 virtualenv",
+      "keywords": [
+        "virtualenv",
+        "16"
+      ]
+    },
+    {
+      "id": "py3-17",
+      "number": "17",
+      "title": "图形界面",
+      "level": 1,
+      "pageStart": 315,
+      "pageEnd": 318,
+      "label": "17 图形界面",
+      "keywords": [
+        "图形界面",
+        "17"
+      ]
+    },
+    {
+      "id": "py3-18",
+      "number": "18",
+      "title": "网络编程",
+      "level": 1,
+      "pageStart": 319,
+      "pageEnd": 319,
+      "label": "18 网络编程",
+      "keywords": [
+        "网络编程",
+        "18"
+      ]
+    },
+    {
+      "id": "py3-18-1",
+      "number": "18.1",
+      "title": "TCP/IP简介",
+      "level": 2,
+      "pageStart": 320,
+      "pageEnd": 321,
+      "label": "18.1 TCP/IP简介",
+      "keywords": [
+        "TCP/IP简介",
+        "18.1"
+      ]
+    },
+    {
+      "id": "py3-18-2",
+      "number": "18.2",
+      "title": "TCP编程",
+      "level": 2,
+      "pageStart": 322,
+      "pageEnd": 326,
+      "label": "18.2 TCP编程",
+      "keywords": [
+        "TCP编程",
+        "18.2"
+      ]
+    },
+    {
+      "id": "py3-18-3",
+      "number": "18.3",
+      "title": "UDP编程",
+      "level": 2,
+      "pageStart": 327,
+      "pageEnd": 328,
+      "label": "18.3 UDP编程",
+      "keywords": [
+        "UDP编程",
+        "18.3"
+      ]
+    },
+    {
+      "id": "py3-19",
+      "number": "19",
+      "title": "电子邮件",
+      "level": 1,
+      "pageStart": 329,
+      "pageEnd": 330,
+      "label": "19 电子邮件",
+      "keywords": [
+        "电子邮件",
+        "19"
+      ]
+    },
+    {
+      "id": "py3-19-1",
+      "number": "19.1",
+      "title": "SMTP发送邮件",
+      "level": 2,
+      "pageStart": 331,
+      "pageEnd": 338,
+      "label": "19.1 SMTP发送邮件",
+      "keywords": [
+        "SMTP发送邮件",
+        "19.1"
+      ]
+    },
+    {
+      "id": "py3-19-2",
+      "number": "19.2",
+      "title": "POP3收取邮件",
+      "level": 2,
+      "pageStart": 339,
+      "pageEnd": 343,
+      "label": "19.2 POP3收取邮件",
+      "keywords": [
+        "POP3收取邮件",
+        "19.2"
+      ]
+    },
+    {
+      "id": "py3-20",
+      "number": "20",
+      "title": "访问数据库",
+      "level": 1,
+      "pageStart": 344,
+      "pageEnd": 347,
+      "label": "20 访问数据库",
+      "keywords": [
+        "访问数据库",
+        "20"
+      ]
+    },
+    {
+      "id": "py3-20-1",
+      "number": "20.1",
+      "title": "使用SQLite",
+      "level": 2,
+      "pageStart": 348,
+      "pageEnd": 351,
+      "label": "20.1 使用SQLite",
+      "keywords": [
+        "使用SQLite",
+        "20.1"
+      ]
+    },
+    {
+      "id": "py3-20-2",
+      "number": "20.2",
+      "title": "使用MySQL",
+      "level": 2,
+      "pageStart": 352,
+      "pageEnd": 354,
+      "label": "20.2 使用MySQL",
+      "keywords": [
+        "使用MySQL",
+        "20.2"
+      ]
+    },
+    {
+      "id": "py3-20-3",
+      "number": "20.3",
+      "title": "使用SQLAlchemy",
+      "level": 2,
+      "pageStart": 355,
+      "pageEnd": 358,
+      "label": "20.3 使用SQLAlchemy",
+      "keywords": [
+        "使用SQLAlchemy",
+        "20.3"
+      ]
+    },
+    {
+      "id": "py3-21",
+      "number": "21",
+      "title": "Web开发",
+      "level": 1,
+      "pageStart": 359,
+      "pageEnd": 360,
+      "label": "21 Web开发",
+      "keywords": [
+        "Web开发",
+        "21"
+      ]
+    },
+    {
+      "id": "py3-21-1",
+      "number": "21.1",
+      "title": "HTTP协议简介",
+      "level": 2,
+      "pageStart": 361,
+      "pageEnd": 367,
+      "label": "21.1 HTTP协议简介",
+      "keywords": [
+        "HTTP协议简介",
+        "21.1"
+      ]
+    },
+    {
+      "id": "py3-21-2",
+      "number": "21.2",
+      "title": "HTML简介",
+      "level": 2,
+      "pageStart": 368,
+      "pageEnd": 371,
+      "label": "21.2 HTML简介",
+      "keywords": [
+        "HTML简介",
+        "21.2"
+      ]
+    },
+    {
+      "id": "py3-21-3",
+      "number": "21.3",
+      "title": "WSGI接口",
+      "level": 2,
+      "pageStart": 372,
+      "pageEnd": 376,
+      "label": "21.3 WSGI接口",
+      "keywords": [
+        "WSGI接口",
+        "21.3"
+      ]
+    },
+    {
+      "id": "py3-21-4",
+      "number": "21.4",
+      "title": "使用Web框架",
+      "level": 2,
+      "pageStart": 377,
+      "pageEnd": 381,
+      "label": "21.4 使用Web框架",
+      "keywords": [
+        "使用Web框架",
+        "21.4"
+      ]
+    },
+    {
+      "id": "py3-21-5",
+      "number": "21.5",
+      "title": "使用模板",
+      "level": 2,
+      "pageStart": 382,
+      "pageEnd": 386,
+      "label": "21.5 使用模板",
+      "keywords": [
+        "使用模板",
+        "21.5"
+      ]
+    },
+    {
+      "id": "py3-22",
+      "number": "22",
+      "title": "异步IO",
+      "level": 1,
+      "pageStart": 387,
+      "pageEnd": 388,
+      "label": "22 异步IO",
+      "keywords": [
+        "异步IO",
+        "22"
+      ]
+    },
+    {
+      "id": "py3-22-1",
+      "number": "22.1",
+      "title": "协程",
+      "level": 2,
+      "pageStart": 389,
+      "pageEnd": 392,
+      "label": "22.1 协程",
+      "keywords": [
+        "协程",
+        "22.1"
+      ]
+    },
+    {
+      "id": "py3-22-2",
+      "number": "22.2",
+      "title": "asyncio",
+      "level": 2,
+      "pageStart": 393,
+      "pageEnd": 396,
+      "label": "22.2 asyncio",
+      "keywords": [
+        "asyncio",
+        "22.2"
+      ]
+    },
+    {
+      "id": "py3-22-3",
+      "number": "22.3",
+      "title": "async/await",
+      "level": 2,
+      "pageStart": 397,
+      "pageEnd": 398,
+      "label": "22.3 async/await",
+      "keywords": [
+        "async/await",
+        "22.3"
+      ]
+    },
+    {
+      "id": "py3-22-4",
+      "number": "22.4",
+      "title": "aiohttp",
+      "level": 2,
+      "pageStart": 399,
+      "pageEnd": 400,
+      "label": "22.4 aiohttp",
+      "keywords": [
+        "aiohttp",
+        "22.4"
+      ]
+    },
+    {
+      "id": "py3-23",
+      "number": "23",
+      "title": "实战",
+      "level": 1,
+      "pageStart": 401,
+      "pageEnd": 403,
+      "label": "23 实战",
+      "keywords": [
+        "实战",
+        "23"
+      ]
+    },
+    {
+      "id": "py3-23-1",
+      "number": "23.1",
+      "title": "Day 1 - 搭建开发环境",
+      "level": 2,
+      "pageStart": 404,
+      "pageEnd": 405,
+      "label": "23.1 Day 1 - 搭建开发环境",
+      "keywords": [
+        "Day 1 - 搭建开发环境",
+        "23.1"
+      ]
+    },
+    {
+      "id": "py3-23-2",
+      "number": "23.2",
+      "title": "Day 2 - 编写Web App骨架",
+      "level": 2,
+      "pageStart": 406,
+      "pageEnd": 407,
+      "label": "23.2 Day 2 - 编写Web App骨架",
+      "keywords": [
+        "Day 2 - 编写Web App骨架",
+        "23.2"
+      ]
+    },
+    {
+      "id": "py3-23-3",
+      "number": "23.3",
+      "title": "Day 3 - 编写ORM",
+      "level": 2,
+      "pageStart": 408,
+      "pageEnd": 415,
+      "label": "23.3 Day 3 - 编写ORM",
+      "keywords": [
+        "Day 3 - 编写ORM",
+        "23.3"
+      ]
+    },
+    {
+      "id": "py3-23-4",
+      "number": "23.4",
+      "title": "Day 4 - 编写Model",
+      "level": 2,
+      "pageStart": 416,
+      "pageEnd": 419,
+      "label": "23.4 Day 4 - 编写Model",
+      "keywords": [
+        "Day 4 - 编写Model",
+        "23.4"
+      ]
+    },
+    {
+      "id": "py3-23-5",
+      "number": "23.5",
+      "title": "Day 5 - 编写Web框架",
+      "level": 2,
+      "pageStart": 420,
+      "pageEnd": 424,
+      "label": "23.5 Day 5 - 编写Web框架",
+      "keywords": [
+        "Day 5 - 编写Web框架",
+        "23.5"
+      ]
+    },
+    {
+      "id": "py3-23-6",
+      "number": "23.6",
+      "title": "Day 6 - 编写配置文件",
+      "level": 2,
+      "pageStart": 425,
+      "pageEnd": 426,
+      "label": "23.6 Day 6 - 编写配置文件",
+      "keywords": [
+        "Day 6 - 编写配置文件",
+        "23.6"
+      ]
+    },
+    {
+      "id": "py3-23-7",
+      "number": "23.7",
+      "title": "Day 7 - 编写MVC",
+      "level": 2,
+      "pageStart": 427,
+      "pageEnd": 428,
+      "label": "23.7 Day 7 - 编写MVC",
+      "keywords": [
+        "Day 7 - 编写MVC",
+        "23.7"
+      ]
+    },
+    {
+      "id": "py3-23-8",
+      "number": "23.8",
+      "title": "Day 8 - 构建前端",
+      "level": 2,
+      "pageStart": 429,
+      "pageEnd": 436,
+      "label": "23.8 Day 8 - 构建前端",
+      "keywords": [
+        "Day 8 - 构建前端",
+        "23.8"
+      ]
+    },
+    {
+      "id": "py3-23-9",
+      "number": "23.9",
+      "title": "Day 9 - 编写API",
+      "level": 2,
+      "pageStart": 437,
+      "pageEnd": 438,
+      "label": "23.9 Day 9 - 编写API",
+      "keywords": [
+        "Day 9 - 编写API",
+        "23.9"
+      ]
+    },
+    {
+      "id": "py3-23-10",
+      "number": "23.10",
+      "title": "Day 10 - 用户注册和登录",
+      "level": 2,
+      "pageStart": 439,
+      "pageEnd": 446,
+      "label": "23.10 Day 10 - 用户注册和登录",
+      "keywords": [
+        "Day 10 - 用户注册和登录",
+        "23.10"
+      ]
+    },
+    {
+      "id": "py3-23-11",
+      "number": "23.11",
+      "title": "Day 11 - 编写日志创建页",
+      "level": 2,
+      "pageStart": 447,
+      "pageEnd": 453,
+      "label": "23.11 Day 11 - 编写日志创建页",
+      "keywords": [
+        "Day 11 - 编写日志创建页",
+        "23.11"
+      ]
+    },
+    {
+      "id": "py3-23-12",
+      "number": "23.12",
+      "title": "Day 12 - 编写日志列表页",
+      "level": 2,
+      "pageStart": 454,
+      "pageEnd": 458,
+      "label": "23.12 Day 12 - 编写日志列表页",
+      "keywords": [
+        "Day 12 - 编写日志列表页",
+        "23.12"
+      ]
+    },
+    {
+      "id": "py3-23-13",
+      "number": "23.13",
+      "title": "Day 13 - 提升开发效率",
+      "level": 2,
+      "pageStart": 459,
+      "pageEnd": 462,
+      "label": "23.13 Day 13 - 提升开发效率",
+      "keywords": [
+        "Day 13 - 提升开发效率",
+        "23.13"
+      ]
+    },
+    {
+      "id": "py3-23-14",
+      "number": "23.14",
+      "title": "Day 14 - 完成Web App",
+      "level": 2,
+      "pageStart": 463,
+      "pageEnd": 464,
+      "label": "23.14 Day 14 - 完成Web App",
+      "keywords": [
+        "Day 14 - 完成Web App",
+        "23.14"
+      ]
+    },
+    {
+      "id": "py3-23-15",
+      "number": "23.15",
+      "title": "Day 15 - 部署Web App",
+      "level": 2,
+      "pageStart": 465,
+      "pageEnd": 473,
+      "label": "23.15 Day 15 - 部署Web App",
+      "keywords": [
+        "Day 15 - 部署Web App",
+        "23.15"
+      ]
+    },
+    {
+      "id": "py3-23-16",
+      "number": "23.16",
+      "title": "Day 16 - 编写移动App",
+      "level": 2,
+      "pageStart": 474,
+      "pageEnd": 475,
+      "label": "23.16 Day 16 - 编写移动App",
+      "keywords": [
+        "Day 16 - 编写移动App",
+        "23.16"
+      ]
+    },
+    {
+      "id": "py3-24",
+      "number": "24",
+      "title": "FAQ",
+      "level": 1,
+      "pageStart": 476,
+      "pageEnd": 477,
+      "label": "24 FAQ",
+      "keywords": [
+        "FAQ",
+        "24"
+      ]
+    },
+    {
+      "id": "py3-25",
+      "number": "25",
+      "title": "期末总结",
+      "level": 1,
+      "pageStart": 478,
+      "pageEnd": 478,
+      "label": "25 期末总结",
+      "keywords": [
+        "期末总结",
+        "25"
+      ]
+    }
+  ]
+}

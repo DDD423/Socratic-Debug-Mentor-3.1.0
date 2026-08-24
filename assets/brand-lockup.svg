@@ -1,0 +1,10 @@
+<svg width="980" height="270" viewBox="0 0 980 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="270" rx="34" fill="white"/>
+  <image href="logo.svg" x="329" y="18" width="322" height="188" preserveAspectRatio="xMidYMid meet"/>
+  <text x="490" y="218" text-anchor="middle" font-size="66" font-family="Georgia, 'Times New Roman', serif" fill="#092E68" letter-spacing="0">Socratic Debug</text>
+  <path d="M120 239H230" stroke="#109DDD" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="242" cy="239" r="8" fill="#109DDD"/>
+  <path d="M738 239H850" stroke="#109DDD" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="726" cy="239" r="8" fill="#109DDD"/>
+  <text x="490" y="253" text-anchor="middle" font-size="30" font-weight="700" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#092E68" letter-spacing="4">苏格拉底式代码探究系统</text>
+</svg>

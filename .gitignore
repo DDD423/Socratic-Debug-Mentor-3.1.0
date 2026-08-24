@@ -1,0 +1,38 @@
+# Dependency directories
+node_modules/
+
+# Build outputs
+release/
+release-build/
+
+# Cache and temporary directories
+.cache/
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System files
+Thumbs.db
+
+# Mac test builds
+Socratic-Debug-Mentor-3.0.0-mac-test/
+
+# Student runtime data (privacy: never publish)
+chats/
+student-profiles/
+student-issues/
+student-memory/
+
+# Research documents containing real names (privacy)
+research.docx
+research.pptx
+
+# Copyrighted textbook (kept locally for the in-app reader, not redistributed)
+廖雪峰.Python3.教程.pdf
+
+# Docs build artifacts
+docs/__pycache__/
+docs/manual_render/
+

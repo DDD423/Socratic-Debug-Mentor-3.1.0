@@ -1,0 +1,35 @@
+const { contextBridge, ipcRenderer } = require("electron");
+
+contextBridge.exposeInMainWorld("socratesAPI", {
+  diagnose: (payload) => ipcRenderer.invoke("diagnose", payload),
+  listChats: (data) => ipcRenderer.invoke("chats-list", data),
+  createChat: (data) => ipcRenderer.invoke("chats-create", data),
+  readChat: (chatId) => ipcRenderer.invoke("chats-read", chatId),
+  updateChatPhase: (data) => ipcRenderer.invoke("chats-update-phase", data),
+  deleteChat: (chatId) => ipcRenderer.invoke("chats-delete", chatId),
+  readGlobalMemory: () => ipcRenderer.invoke("read-global-memory"),
+  completeLearningSession: (data) => ipcRenderer.invoke("complete-learning-session", data),
+  getDataFolders: () => ipcRenderer.invoke("data-folders"),
+  listFiles: (category) => ipcRenderer.invoke("files-list", category),
+  readFile: (data) => ipcRenderer.invoke("files-read", data),
+  saveFile: (data) => ipcRenderer.invoke("files-save", data),
+  deleteFile: (data) => ipcRenderer.invoke("files-delete", data),
+  getTutorialIndex: () => ipcRenderer.invoke("tutorial-index"),
+  openTutorialPdf: (data) => ipcRenderer.invoke("tutorial-open-pdf", data),
+  
+  openStudentFile: () => ipcRenderer.invoke("open-student-file"),
+  saveStudentFile: (data) => ipcRenderer.invoke("save-student-file", data),
+  createStudentFile: (data) => ipcRenderer.invoke("create-student-file", data),
+  runCode: (data) => ipcRenderer.invoke("run-code", data),
+  runSandboxCode: (data) => ipcRenderer.invoke("run-sandbox-code", data),
+  stopSandboxCode: () => ipcRenderer.invoke("stop-sandbox-code"),
+  getFileStates: () => ipcRenderer.invoke("get-file-states"),
+  saveFileState: (data) => ipcRenderer.invoke("save-file-state", data),
+  writeToStdin: (text) => ipcRenderer.invoke("write-to-stdin", text),
+  writeToSandboxStdin: (text) => ipcRenderer.invoke("write-to-sandbox-stdin", text),
+  stopCode: () => ipcRenderer.invoke("stop-code"),
+  onTerminalOutput: (callback) => ipcRenderer.on("terminal-output", (_event, data) => callback(data)),
+  onTerminalExit: (callback) => ipcRenderer.on("terminal-exit", (_event, code) => callback(code)),
+  onSandboxOutput: (callback) => ipcRenderer.on("sandbox-output", (_event, data) => callback(data)),
+  onSandboxExit: (callback) => ipcRenderer.on("sandbox-exit", (_event, code) => callback(code))
+});
